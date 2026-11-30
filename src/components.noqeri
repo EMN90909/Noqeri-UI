@@ -652,3 +652,98 @@ component AuditSummary(target: string, status: string, digest: string) {
     }
 }
 
+// 0.3 primitive layer: Mantine/shadcn-inspired composition without a
+// JavaScript component runtime. Child slots remain intentionally explicit so
+// the native compiler can render deterministic semantic HTML.
+component Box() {
+    div class: "nui-box" {}
+}
+
+component Container() {
+    div class: "nui-container" {}
+}
+
+component Stack() {
+    div class: "nui-stack" {}
+}
+
+component StackCompact() {
+    div class: "nui-stack-sm" {}
+}
+
+component Group() {
+    div class: "nui-group" {}
+}
+
+component GroupBetween() {
+    div class: "nui-between" {}
+}
+
+component GridAuto() {
+    div class: "nui-grid" {}
+}
+
+component GridTwo() {
+    div class: "nui-grid-2" {}
+}
+
+component GridThree() {
+    div class: "nui-grid-3" {}
+}
+
+component PrimaryButton(label: string) {
+    button type: "button" class: "nui-button" { label }
+}
+
+component CardHeader(title: string, description: string) {
+    header class: "nui-card-header" {
+        h3 class: "nui-card-title" { title }
+        p class: "nui-muted" { description }
+    }
+}
+
+component CardBody(text: string) {
+    div class: "nui-card-body" { text }
+}
+
+component CardFooter(text: string) {
+    footer class: "nui-card-footer" { text }
+}
+
+component UiDialog(title: string, body: string) {
+    details class: "nui-dialog" {
+        summary class: "nui-button nui-button-outline" { title }
+        div class: "nui-dialog-panel" role: "dialog" aria_label: title {
+            h3 class: "nui-h3" { title }
+            p class: "nui-dialog-explanation" { body }
+        }
+    }
+}
+
+component TabsBar(first: string, second: string, third: string) {
+    nav class: "nui-tab-list" aria_label: "Tabs" {
+        a class: "nui-tab nui-tab-active" href: "#tab-one" { first }
+        a class: "nui-tab" href: "#tab-two" { second }
+        a class: "nui-tab" href: "#tab-three" { third }
+    }
+}
+
+component TabPanel(id: string, title: string, body: string) {
+    section id: id class: "nui-tab-panel" aria_label: title { body }
+}
+
+component UiAvatar(initials: string, name: string) {
+    span class: "nui-avatar-name" {
+        span class: "nui-avatar" aria_hidden: "true" { initials }
+        span { name }
+    }
+}
+
+component MotionReveal(text: string) {
+    div class: "tern-reveal" { text }
+}
+
+component MotionStagger(text: string) {
+    div class: "tern-stagger" { text }
+}
+

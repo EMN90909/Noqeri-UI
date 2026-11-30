@@ -1,10 +1,10 @@
 # Noqeri UI
 
-A **Noqeri-native UI system** combining **106 Noqeri UI components** with **20 Noqeri core components**, plus five pinned and directly imported native libraries from [Noqeri Registry](https://github.com/EMN90909/noqeri-registry).
+A **Noqeri-native UI system** combining **129 Noqeri UI components** with **20 Noqeri core components**, plus five pinned and directly imported native libraries from [Noqeri Registry](https://github.com/EMN90909/noqeri-registry).
 
 **No JavaScript, TypeScript, Node.js, npm or frontend runtime dependency** is used to build the native static pages or perform the server-driven demo actions. No JSX, React or CSS framework required. The native compiler generates browser-standard HTML and CSS.
 
-> Release: **0.2.1 experimental**. Native Noqeri component rendering is presently a C++ bootstrap feature. True `import "noqeri/components"` resolution in the native web DSL is **not yet supported**. The supported approach uses Noqeri's `NOQERI_WEB_UI_PATH` to load the component bundle. The CLI, registry utility imports and compiler are distinct language frontends.
+> Release: **0.3.0 experimental**. Native Noqeri component rendering is presently a C++ bootstrap feature. True `import "noqeri/components"` resolution in the native web DSL is **not yet supported**. The supported approach uses Noqeri's `NOQERI_WEB_UI_PATH` to load the component bundle. The CLI, registry utility imports and compiler are distinct language frontends.
 
 ## Build a static Noqeri UI site
 
@@ -71,7 +71,7 @@ The package includes the small native helper modules it uses under `vendor/`, so
 
 ## Components and design
 
-All 106 native components in `src/components.noqeri` are available through the assembled library, plus the `Core*` prefixed copies of the 20 existing `Lib/web/ui.noqeri` components. See [component inventory](docs/COMPONENTS.md) and [design system](docs/DESIGN_SYSTEM.md). Design uses CSS custom properties, responsive layout utilities, focus visibility, semantic form elements, dark mode variables and reduced-motion handling.
+All existing native components plus the new 0.3 primitive layer (`Box`, `Container`, `Stack`, `Group`, responsive grids, button variants, card sections, `Disclosure`, `UiDialog`, tabs, avatars and motion wrappers) are available through the assembled library. See [component inventory](docs/COMPONENTS.md) and [design system](docs/DESIGN_SYSTEM.md). Design uses CSS custom properties, responsive layout utilities, focus visibility, semantic form elements, dark mode variables and reduced-motion handling.
 
 Native-only interactions now include accessible disclosure panels, CSS-only color-mode selection, a mobile navigation menu, breadcrumbs and pagination. A real button/form server-action POST regression verifies state changes and CSRF replay rejection.
 
@@ -87,7 +87,7 @@ CI runs Noqeri's actual native compiler, validates output contains no JavaScript
 
 ## Registry
 
-Package: `noqeri/components@0.2.1`. The registry is source-index-backed; this release is published by committing versioned package contents and the index entry. **Package installation alone does not yet resolve native web component imports.** Use the native bundling approach above until that compiler limitation is addressed.
+Package: `noqeri/components@0.3.0`. The registry is source-index-backed; this release is published by committing versioned package contents and the index entry. **Package installation alone does not yet resolve native web component imports.** Use the native bundling approach above until that compiler limitation is addressed.
 
 ## Licensing
 

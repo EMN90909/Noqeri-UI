@@ -2,7 +2,7 @@
 
 ## Native loader
 
-`scripts/native.sh` loads 106 `src/components.noqeri` components plus 19 prefixed `Core*` components from the Noqeri language repository's `Lib/web/ui.noqeri`. No JavaScript is bundled or required. The exposed namespace is `import "noqeri/ui" as ui`; the native compiler does not yet resolve `noqeri/components` from a registry package directly.
+`scripts/native.sh` loads 129 `src/components.noqeri` components plus 20 prefixed `Core*` components from the Noqeri language repository's `Lib/web/ui.noqeri`. No JavaScript is bundled or required. The exposed namespace is `import "noqeri/ui" as ui`; the native compiler does not yet resolve `noqeri/components` from a registry package directly.
 
 ## Core Noqeri UI exports
 
@@ -12,7 +12,7 @@ Core component names are generated with a `Core` prefix. There are **20 names in
 
 ## Native Noqeri UI components
 
-All 106 APIs live in [src/components.noqeri](../src/components.noqeri), including Button variants, Typography, Field/Input variants, accessible native details and summary, Progress, DataRows, Tables, Alerts and stat cards. Styling is in `styles.css`.
+All existing APIs and the 0.3 primitive layer live in [src/components.noqeri](../src/components.noqeri), including Button variants, Typography, Field/Input variants, accessible native details and summary, Disclosure/Dialog/Tabs patterns, responsive layout primitives, Progress, DataRows, Tables, Alerts, stat cards and motion wrappers. Styling is in `styles.css`.
 
 ### Server-driven interactions
 
