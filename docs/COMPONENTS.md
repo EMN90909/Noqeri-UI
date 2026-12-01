@@ -2,7 +2,7 @@
 
 ## Native loader
 
-`scripts/native.sh` loads 129 `src/components.noqeri` components plus 20 prefixed `Core*` components from the Noqeri language repository's `Lib/web/ui.noqeri`. No JavaScript is bundled or required. The exposed namespace is `import "noqeri/ui" as ui`; the native compiler does not yet resolve `noqeri/components` from a registry package directly.
+`scripts/native.sh` loads 176 `src/components.noqeri` components plus 20 prefixed `Core*` components from the Noqeri language repository's `Lib/web/ui.noqeri`. No JavaScript is bundled or required. The exposed namespace is `import "noqeri/ui" as ui`; the native compiler does not yet resolve `noqeri/components` from a registry package directly.
 
 ## Core Noqeri UI exports
 
@@ -44,3 +44,7 @@ Semantic HTML input/label associations, default keyboard-native `details` toggle
 `ColorModeToggle(label, fieldId)` switches its enclosing `.nui-root` light/dark tokens using browser-native checkbox state and CSS `:has()`, no JavaScript. `MobileMenu(homeHref, componentsHref, formsHref)` uses `<details>` and keyboard-operable `<summary>`. `Breadcrumbs2` and `Pagination3` use semantic navigation and real links. These are intentionally bounded patterns rather than arbitrary-component child slots.
 
 Native registry functions now also import `noqeri/router@0.1.1` and `noqeri/json@0.1.1` for route and JSON validation.
+
+## 0.4 expansion
+
+See [catalog](CATALOG.md) and [composition](COMPOSITION.md).
