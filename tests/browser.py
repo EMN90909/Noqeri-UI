@@ -9,8 +9,12 @@ with sync_playwright() as p:
         page.goto(os.environ.get("NUI_TEST_URL", "http://127.0.0.1:8173/"))
         expect(page.locator("script")).to_have_count(0)
         expect(page.get_by_role("heading", name="Advanced Noqeri UI — native controls")).to_be_visible()
-        # Chromium in the pinned test suite supports declarative dialog commands.
-        # For engines that do not support them, verify the visible fallback.
+        # Playwright 1.56 ships Chromium 141 (native commands require Chrome 135+).
+        # Other pinned engines are covered by the inline disclosure fallback.
+        fallback=page.locator(".nui-native-control").first.locator("details")
+        fallback.locator("summary").click()
+        expect(fallback.locator("p")).to_be_visible()
+        fallback.locator("summary").click()
         if name == "chromium":
             page.get_by_role("button", name="Open modal").click()
             expect(page.locator("dialog#account-dialog[open]")).to_be_visible()
@@ -21,10 +25,6 @@ with sync_playwright() as p:
             expect(page.locator("dialog#settings-drawer[open]")).to_be_visible()
             page.locator("#settings-drawer").get_by_role("button",name="Close").click()
             expect(page.locator("dialog#settings-drawer[open]")).to_have_count(0)
-        else:
-            fallback=page.locator(".nui-native-control").first.locator("details")
-            fallback.locator("summary").click()
-            expect(fallback.locator("p")).to_be_visible()
         page.get_by_role("button",name="Open popover").click()
         expect(page.locator("#info-popover")).to_be_visible()
         page.locator("#info-popover").get_by_role("button",name="Dismiss").click()

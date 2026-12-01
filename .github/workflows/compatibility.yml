@@ -62,7 +62,7 @@ jobs:
       - name: Browser interaction checks
         working-directory: Noqeri-UI
         run: |
-          python3 -m pip install playwright==1.51.0
+          python3 -m pip install playwright==1.56.0
           python3 -m playwright install --with-deps chromium firefox webkit
           python3 -m http.server 8173 --bind 127.0.0.1 --directory /tmp/nui-advanced &
           PID=$!

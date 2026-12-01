@@ -30,3 +30,5 @@ The old build-enhanced.sh name is a compatibility alias for the same script-free
 The browser cannot execute native desktop binaries, and WebAssembly alone has no direct DOM access. Full arbitrary offline client interactivity needs a browser host/runtime bridge; no such bridge is shipped or claimed here. No performance advantage is asserted without measuring equivalent workloads.
 
 The Python Playwright test harness is development-only; it runs browser smoke tests with JavaScript disabled on Chromium, Firefox and WebKit. Native command support varies with browser versions. No Python server is required in production when using the native server path.
+
+Declarative modal commands require Chrome/Chromium 135 or later (other engines have their own support versions). The pinned test harness uses Playwright 1.56 with Chromium 141; older engines must use the accessible inline fallback.
