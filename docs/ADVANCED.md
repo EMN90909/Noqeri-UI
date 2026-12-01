@@ -1,35 +1,34 @@
-# Advanced UI (experimental, opt-in)
+# Native advanced UI — zero browser scripts
+The JavaScript adapter has been removed. All shipped views use Noqeri source, native compiler output, HTML and CSS. There is no Node.js, npm, browser framework, hydration, .js or .mjs asset. Native server actions use regular HTTP forms and per-session state.
 
-The default native build stays JavaScript-free. For browser-only behavior, explicitly use the optional first-party ES module adapter, with no framework, npm, Node runtime or external CDN. This is not a Noqeri-to-Wasm backend and does not pretend to be pure Noqeri. It uses the browser DOM and same-origin CSP. Static hosting only; integration with the native reactive server is not provided.
+## Build
+Use compiler commit e36a03ce1422f0ea31af163abe7cefd942a6ed27 (Noqeri PR #152) or a compatible newer compiler. Build the SDK's native web tools, then:
 
 ```sh
-bash scripts/build-enhanced.sh ./dist/advanced
+NOQERI_SOURCE=../Noqeri bash scripts/native.sh build ./dist/advanced ./examples/advanced/main.noqeri
 python3 -m http.server 8173 --directory ./dist/advanced
 ```
+The old build-enhanced.sh name is a compatibility alias for the same script-free native build.
 
-Open http://localhost:8173. Native fallback markup remains available when using the normal compiler path.
-
-| Component | Implemented |
+| Capability | Native implementation and limitation |
 |---|---|
-| Modal and drawer | Native showModal, Escape, focus restoration |
-| Popover | Native auto popover where supported, disclosure otherwise |
-| Tooltip | Hover/focus, Escape and description association |
-| SearchableSelect | Keyboard navigation, filtering, native select submission |
-| DateRange | Two native date controls and range validation |
-| PlainEditor | Markdown formatting tools and escaped text-node preview, not WYSIWYG |
-| ChartBarThree | Interactive SVG bars, keyboard controls and semantic data table |
-| CarouselThree | Manual previous/next, no autoplay |
-| Advanced table | Client sorting, filtering, 50-row pagination and opt-in fixed-height scroll virtualization |
-| Command palette | Searchable links and keyboard navigation |
-| Reactive primitive | Browser adapter signal(initial), get/set/subscribe/unsubscribe |
-| Motion | IntersectionObserver entry animation with reduced-motion respect |
+| Modal and drawer | HTML dialog with declarative button commands; browser-dependent, inline disclosure alternative provided |
+| Popover and command menu | HTML popover target, native dismissal; command menu is a link menu, not a fuzzy-search palette |
+| Tooltip | CSS focus and hover, accessible description for NativeTooltip; no Escape-specific dismissal |
+| Select and autocomplete | Native select type-ahead and datalist suggestions; not an arbitrary client combobox |
+| Date range | Native inputs; server must call uiDateRangeValid to validate order |
+| Chart | Native meters and keyboard-operable disclosure; nonnegative, bounded data, no live canvas/zoom |
+| Carousel | CSS scroll snap and anchor links; no autoplay |
+| Editor | Form textarea and local contenteditable; no WYSIWYG toolbar, serialization or persistence |
+| Table | Semantic sticky-header table; Noqeri data helpers for server sorting, ASCII substring and pagination. No automatic DOM virtualization or dynamic table integration |
+| State | Native server actions, regular form submissions; no arbitrary client-side reactive signal |
+| Animation | CSS entry/scroll timelines where supported, with reduced-motion fallback |
+| Composition | Existing HTML composition; component slots are still separate compiler work |
 
-Native component slots have a separate compiler pull request (Noqeri #151). Multi-series charts, full rich document editing and direct compiler package imports remain incomplete. For text-only fixed-height rows, set data_nui_table: "virtual"; use pagination for variable-height rows or interactive cells. Virtualization bounds mounted rows, not the original payload or in-memory dataset. The adapter uses textContent and DOM nodes, never interpolated innerHTML. Host apps must validate submitted data. Test coverage is a smoke suite, not an accessibility certification.
+`src/data.noqeri` exposes pure Noqeri helpers for server code. Numeric index sorting is stable insertion sort for bounded pages; filter matching is ASCII case-insensitive; page bounds and date validation use integer arithmetic. Applications must wire these helpers to their own server routes. This is not an exact Mantine/shadcn replacement.
 
-## Installation and packaging
+The browser cannot execute native desktop binaries, and WebAssembly alone has no direct DOM access. Full arbitrary offline client interactivity needs a browser host/runtime bridge; no such bridge is shipped or claimed here. No performance advantage is asserted without measuring equivalent workloads.
 
-```sh
-bash scripts/ui-install.sh /path/to/app
-```
+The Python Playwright test harness is development-only; it runs browser smoke tests with JavaScript disabled on Chromium, Firefox and WebKit. Native command support varies with browser versions. No Python server is required in production when using the native server path.
 
-Copies the library into a new app-local vendor directory, refusing overwrites. Build scripts and source stay together. For registry packaging use the Noqeri SDK's native package tooling and verify the .ndl against the registry before publishing; no archive is published by this change.
+Declarative modal commands require Chrome/Chromium 135 or later (other engines have their own support versions). The pinned test harness uses Playwright 1.56 with Chromium 141; older engines must use the accessible inline fallback.

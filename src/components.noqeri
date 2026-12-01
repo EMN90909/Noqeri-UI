@@ -1054,30 +1054,72 @@ component PricingCard(planName: string, priceText: string, description: string, 
     }
 }
 
-// Opt-in advanced browser adapter components; markup remains native.
+// Native advanced components. All interactions are HTML, CSS or native server actions.
+// Original three-argument triggers are accessible disclosure fallbacks.
+// Use NativeModal/NativeDrawer for real top-layer modal dialogs.
 component ModalTrigger(labelText: string, titleText: string, bodyText: string) {
-    details data_nui_modal: "modal" class: "nui-advanced-disclosure" {
+    details class: "nui-advanced-disclosure" {
         summary class: "nui-button" { labelText }
         section { h2 { titleText } p { bodyText } }
     }
 }
 component DrawerTrigger(labelText: string, titleText: string, bodyText: string) {
-    details data_nui_modal: "drawer" class: "nui-advanced-disclosure" {
+    details class: "nui-advanced-disclosure" {
         summary class: "nui-button nui-button-outline" { labelText }
         section { h2 { titleText } p { bodyText } }
     }
 }
 component PopoverTrigger(labelText: string, bodyText: string) {
-    details data_nui_popover: "true" class: "nui-advanced-disclosure" {
+    details class: "nui-advanced-disclosure" {
         summary class: "nui-button nui-button-outline" { labelText }
         div { bodyText }
     }
 }
+component NativeModal(dialogId: string, labelText: string, titleText: string, bodyText: string) {
+    div class: "nui-native-control" {
+        button type: "button" class: "nui-button" commandfor: dialogId command: "show-modal" { labelText }
+        dialog id: dialogId class: "nui-native-dialog" aria_labelledby: dialogId + "-title" {
+            h2 id: dialogId + "-title" { titleText }
+            p { bodyText }
+            button type: "button" class: "nui-button nui-button-outline" commandfor: dialogId command: "close" { "Close" }
+        }
+        details class: "nui-inline-fallback" { summary { "Inline alternative" } h2 { titleText } p { bodyText } }
+    }
+}
+component NativeDrawer(dialogId: string, labelText: string, titleText: string, bodyText: string) {
+    div class: "nui-native-control" {
+        button type: "button" class: "nui-button nui-button-outline" commandfor: dialogId command: "show-modal" { labelText }
+        dialog id: dialogId class: "nui-native-dialog nui-native-drawer" aria_labelledby: dialogId + "-title" {
+            h2 id: dialogId + "-title" { titleText }
+            p { bodyText }
+            button type: "button" class: "nui-button nui-button-outline" commandfor: dialogId command: "close" { "Close" }
+        }
+        details class: "nui-inline-fallback" { summary { "Inline alternative" } h2 { titleText } p { bodyText } }
+    }
+}
+component NativePopover(popoverId: string, labelText: string, bodyText: string) {
+    div class: "nui-native-control" {
+        button type: "button" class: "nui-button nui-button-outline" popovertarget: popoverId { labelText }
+        div id: popoverId popover: "auto" class: "nui-native-popover" {
+            p { bodyText }
+            button type: "button" class: "nui-button nui-button-outline" popovertarget: popoverId popovertargetaction: "hide" { "Dismiss" }
+        }
+    }
+}
 component TooltipText(labelText: string, hint: string) {
-    span class: "nui-tooltip-anchor" tabindex: 0 data_nui_tooltip: hint { labelText }
+    span class: "nui-tooltip-anchor" tabindex: 0 {
+        span { labelText }
+        span class: "nui-native-tooltip" { hint }
+    }
+}
+component NativeTooltip(hintId: string, labelText: string, hint: string) {
+    span class: "nui-tooltip-anchor" tabindex: 0 aria_describedby: hintId {
+        span { labelText }
+        span id: hintId role: "tooltip" class: "nui-native-tooltip" { hint }
+    }
 }
 component SearchableSelect(labelText: string, fieldId: string, a: string, b: string, c: string) {
-    div class: "nui-field" data_nui_combo: "true" {
+    div class: "nui-field" {
         label class: "nui-label" for: fieldId { labelText }
         select class: "nui-select" id: fieldId name: fieldId {
             option value: a { a }
@@ -1086,35 +1128,84 @@ component SearchableSelect(labelText: string, fieldId: string, a: string, b: str
         }
     }
 }
+component AutocompleteThree(labelText: string, fieldId: string, a: string, b: string, c: string) {
+    div class: "nui-field" {
+        label class: "nui-label" for: fieldId { labelText }
+        input class: "nui-input" id: fieldId name: fieldId type: "text" list: fieldId + "-options" autocomplete: "off" {}
+        datalist id: fieldId + "-options" { option value: a {} option value: b {} option value: c {} }
+        small class: "nui-muted" { "Choose a suggestion or type a value." }
+    }
+}
 component DateRange(labelText: string, startId: string, endId: string) {
-    fieldset class: "nui-fieldset" aria_label: labelText data_nui_dates: "true" {
+    fieldset class: "nui-fieldset" aria_label: labelText {
         p class: "nui-label" { labelText }
         label for: startId { "Start date" }
         input type: "date" id: startId name: startId class: "nui-input" required: true {}
         label for: endId { "End date" }
         input type: "date" id: endId name: endId class: "nui-input" required: true {}
+        small class: "nui-muted" { "The server must validate date ordering before accepting the range." }
     }
 }
 component PlainEditor(labelText: string, fieldId: string) {
-    div class: "nui-field" data_nui_editor: "true" {
+    div class: "nui-field" {
         label for: fieldId class: "nui-label" { labelText }
         textarea id: fieldId name: fieldId class: "nui-textarea" {}
     }
 }
+component LocalRichEditor(labelText: string, editorId: string) {
+    div class: "nui-field" {
+        p class: "nui-label" id: editorId + "-label" { labelText }
+        div id: editorId class: "nui-local-editor" contenteditable: "true" role: "textbox" aria_multiline: "true" aria_labelledby: editorId + "-label" { p { "Edit this text." } }
+        small class: "nui-muted" { "Local editing only. Use a form text area for persisted content." }
+    }
+}
 component ChartBarThree(titleText: string, a: string, av: string, b: string, bv: string, c: string, cv: string) {
-    figure class: "nui-card" data_nui_chart: "bar" {
+    figure class: "nui-card nui-meter-chart" {
         figcaption { titleText }
-        table { tbody {
-            tr { th { a } td { av } }
-            tr { th { b } td { bv } }
-            tr { th { c } td { cv } }
-        } }
+        table class: "nui-table" {
+            tbody {
+                tr { th scope: "row" { a } td { meter min: 0 max: 100 value: av aria_label: a { av } span { av } } }
+                tr { th scope: "row" { b } td { meter min: 0 max: 100 value: bv aria_label: b { bv } span { bv } } }
+                tr { th scope: "row" { c } td { meter min: 0 max: 100 value: cv aria_label: c { cv } span { cv } } }
+            }
+        }
+    }
+}
+component NativeBarChartThree(titleText: string, maximum: string, a: string, av: string, b: string, bv: string, c: string, cv: string) {
+    figure class: "nui-card nui-meter-chart" {
+        figcaption { titleText }
+        details class: "nui-meter-detail" { summary { a + ": " + av } meter min: 0 max: maximum value: av aria_label: a { av } }
+        details class: "nui-meter-detail" { summary { b + ": " + bv } meter min: 0 max: maximum value: bv aria_label: b { bv } }
+        details class: "nui-meter-detail" { summary { c + ": " + cv } meter min: 0 max: maximum value: cv aria_label: c { cv } }
     }
 }
 component CarouselThree(labelText: string, a: string, b: string, c: string) {
-    section class: "nui-card" aria_label: labelText data_nui_carousel: "true" {
-        article { a }
-        article { b }
-        article { c }
+    section class: "nui-card" aria_label: labelText {
+        div class: "nui-native-carousel" tabindex: 0 role: "region" aria_label: labelText {
+            article { a } article { b } article { c }
+        }
+    }
+}
+component NativeCarouselThree(carouselId: string, labelText: string, a: string, b: string, c: string) {
+    section class: "nui-card" aria_label: labelText {
+        nav class: "nui-cluster" aria_label: "Choose slide" {
+            a class: "nui-button nui-button-outline" href: "#" + carouselId + "-1" { "1" }
+            a class: "nui-button nui-button-outline" href: "#" + carouselId + "-2" { "2" }
+            a class: "nui-button nui-button-outline" href: "#" + carouselId + "-3" { "3" }
+        }
+        div class: "nui-native-carousel" tabindex: 0 role: "region" aria_label: labelText {
+            article id: carouselId + "-1" aria_label: "Slide 1 of 3" { a }
+            article id: carouselId + "-2" aria_label: "Slide 2 of 3" { b }
+            article id: carouselId + "-3" aria_label: "Slide 3 of 3" { c }
+        }
+    }
+}
+component NativeCommandMenu(menuId: string, labelText: string, a: string, ah: string, b: string, bh: string) {
+    div class: "nui-native-control" {
+        button type: "button" class: "nui-button nui-button-outline" popovertarget: menuId { labelText }
+        nav id: menuId popover: "auto" class: "nui-native-popover nui-command-list" aria_label: labelText {
+            a href: ah { a } a href: bh { b }
+            button type: "button" class: "nui-button nui-button-outline" popovertarget: menuId popovertargetaction: "hide" { "Dismiss" }
+        }
     }
 }

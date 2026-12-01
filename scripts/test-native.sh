@@ -6,6 +6,12 @@ NOQERI_BIN="${NOQERI_BIN:-$NOQERI_SOURCE/build/noqeri}"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 bash "$ROOT/scripts/native.sh" build "$TMP/site"
+bash "$ROOT/scripts/native.sh" build "$TMP/advanced" "$ROOT/examples/advanced/main.noqeri"
+grep -q 'command="show-modal"' "$TMP/advanced/index.html"
+grep -q 'popover="auto"' "$TMP/advanced/index.html"
+grep -q '<datalist' "$TMP/advanced/index.html"
+grep -q '<meter' "$TMP/advanced/index.html"
+if grep -RiE '<script|javascript:|\.mjs' "$TMP/advanced"; then exit 1; fi
 # Rendering all public exports catches invalid HTML, attributes and arguments.
 bash "$ROOT/scripts/native.sh" build "$TMP/coverage" "$ROOT/tests/component-coverage.noqeri"
 test -s "$TMP/coverage/index.html"
@@ -40,6 +46,9 @@ if [[ ! -x "$NOQERI_BIN" ]]; then
   echo "Missing Noqeri compiler: $NOQERI_BIN" >&2
   exit 1
 fi
+"$NOQERI_BIN" check "$ROOT/tests/data_test.noqeri"
+DATA_RESULT="$("$NOQERI_BIN" run "$ROOT/tests/data_test.noqeri")"
+if [[ "$DATA_RESULT" != "0" ]]; then echo "Noqeri data tests failed: $DATA_RESULT" >&2; exit 1; fi
 "$NOQERI_BIN" check "$ROOT/tests/ecosystem_test.noqeri"
 RESULT="$("$NOQERI_BIN" run "$ROOT/tests/ecosystem_test.noqeri")"
 if [[ "$RESULT" != "0" ]]; then

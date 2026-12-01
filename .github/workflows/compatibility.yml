@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: EMN90909/Noqeri
-          ref: main
+          ref: e36a03ce1422f0ea31af163abe7cefd942a6ed27
           path: Noqeri
       - uses: actions/checkout@v4
         with:
@@ -43,24 +43,26 @@ jobs:
           NOQERI_WEB_BIN: /tmp/noqeri-native/noqeri-web
           NOQERI_BIN: /tmp/noqeri-native/noqeri
         run: bash scripts/test-native.sh
-      - name: Confirm JavaScript stays isolated to optional adapter
+      - name: Confirm repository is script-runtime-free
         working-directory: Noqeri-UI
         run: |
-          if find src vendor examples -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.jsx' -o -name '*.ts' -o -name '*.tsx' \) | grep -q .; then
-            echo "Unexpected JavaScript or TypeScript in native sources" >&2
+          if find . -path './.git' -prune -o -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.jsx' -o -name '*.ts' -o -name '*.tsx' \) -print | grep -q .; then
+            echo "Unexpected JavaScript or TypeScript source" >&2
             exit 1
           fi
 
-      - name: Build opt-in advanced catalog
+      - name: Build native advanced catalog
         working-directory: Noqeri-UI
         env:
           NOQERI_SOURCE: ../Noqeri
           NOQERI_WEB_BIN: /tmp/noqeri-native/noqeri-web
-        run: bash scripts/build-enhanced.sh /tmp/nui-advanced
+        run: |
+          bash ../Noqeri/tests/scripts/web-declarative-controls.sh /tmp/noqeri-native/noqeri-web
+          bash scripts/native.sh build /tmp/nui-advanced examples/advanced/main.noqeri
       - name: Browser interaction checks
         working-directory: Noqeri-UI
         run: |
-          python3 -m pip install playwright==1.51.0
+          python3 -m pip install playwright==1.56.0
           python3 -m playwright install --with-deps chromium firefox webkit
           python3 -m http.server 8173 --bind 127.0.0.1 --directory /tmp/nui-advanced &
           PID=$!
@@ -78,36 +80,30 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: EMN90909/Noqeri
-          ref: dc39abb579ca4e9ac6ae4d38b63413e096b0839a
+          ref: e36a03ce1422f0ea31af163abe7cefd942a6ed27
           path: Noqeri
-      - name: Build official native package CLI
+      - name: Build native package CLI
         run: |
           cmake -S Noqeri -B /tmp/noqeri-pkg-build -DCMAKE_BUILD_TYPE=Release -DNOQERI_GRAPHICS_PORTABLE_BUILD=ON
           cmake --build /tmp/noqeri-pkg-build --target noqeri-pkg -j2
           /tmp/noqeri-pkg-build/noqeri-pkg --selftest
-      - name: Pack and verify immutable Nodule
+      - name: Package and validate script-free source
         run: |
           mkdir -p /tmp/nodule
-          /tmp/noqeri-pkg-build/noqeri-pkg pack Noqeri-UI /tmp/nodule/noqeri-components-0.0.3.ndl
+          /tmp/noqeri-pkg-build/noqeri-pkg pack Noqeri-UI /tmp/nodule/noqeri-components-0.0.4.ndl
           /tmp/noqeri-pkg-build/noqeri-pkg pack Noqeri-UI /tmp/duplicate.ndl
-          cmp /tmp/nodule/noqeri-components-0.0.3.ndl /tmp/duplicate.ndl
+          cmp /tmp/nodule/noqeri-components-0.0.4.ndl /tmp/duplicate.ndl
           python3 - <<'PY'
-          import tarfile, hashlib, pathlib, base64
-          p=pathlib.Path('/tmp/nodule/noqeri-components-0.0.3.ndl')
-          b=p.read_bytes()
+          import tarfile, hashlib, pathlib
+          p=pathlib.Path('/tmp/nodule/noqeri-components-0.0.4.ndl')
           with tarfile.open(p,'r:gz') as t:
-              members=t.getmembers()
-              manifest=t.extractfile('package.noqeri').read()
-              assert b'version: "0.0.3"' in manifest
-              assert 'src/components.noqeri' in t.getnames()
-              assert 'browser/noqeri-ui.mjs' in t.getnames()
-              print('NDL_META', hashlib.sha256(b).hexdigest(),len(b),sum(m.isfile() for m in members))
-          # Public source archive; transport the exact CLI bytes to the registry publisher.
-          for i in range(0,len(b),1800):
-              print('NDL_CHUNK',i//1800,base64.b64encode(b[i:i+1800]).decode())
+              assert b'version: "0.0.4"' in t.extractfile('package.noqeri').read()
+              assert 'src/data.noqeri' in t.getnames()
+              assert not any(n.endswith(('.js','.mjs','.jsx','.ts','.tsx')) for n in t.getnames())
+          print('SHA256',hashlib.sha256(p.read_bytes()).hexdigest())
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: noqeri-components-0.0.3
-          path: /tmp/nodule/noqeri-components-0.0.3.ndl
+          name: noqeri-components-0.0.4
+          path: /tmp/nodule/noqeri-components-0.0.4.ndl
           if-no-files-found: error
