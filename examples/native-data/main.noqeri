@@ -1,0 +1,93 @@
+// SPDX-License-Identifier: MIT
+// Server-rendered native dataset windows. No browser scripting.
+import "noqeri/ui" as ui
+let filterText = ""
+let sortColumn = "stock"
+let sortDirection = "asc"
+let pageNumber = "0"
+let commandQuery = ""
+
+dataset inventory = [
+    {name: "Zebra", stock: 2},
+    {name: "Banana", stock: 3},
+    {name: "Apple", stock: 30},
+    {name: "Pineapple", stock: 14},
+    {name: "Apricot", stock: 9},
+    {name: "Cherry", stock: 8},
+    {name: "Date", stock: 7},
+    {name: "Mango", stock: 6},
+    {name: "Papaya", stock: 5},
+    {name: "Orange", stock: 4},
+    {name: "Pear", stock: 12},
+    {name: "Kiwi", stock: 11}
+]
+dataset commands = [
+    {label: "Account", href: "/account"},
+    {label: "Billing", href: "/billing"},
+    {label: "Inventory", href: "/"}
+]
+route "/" {
+    main class: "nui-root" {
+        div class: "nui-container nui-stack" {
+            h1 { "Native data table" }
+            a href: "/commands" { "Search commands" }
+            form class: "nui-card nui-stack" on.submit {
+                validate(search, 0, 64)
+                validate(sortKey, 1, 16)
+                validate(order, 3, 4)
+                validateNumber(page, 0, 4096)
+                filterText = form.search
+                sortColumn = form.sortKey
+                sortDirection = form.order
+                pageNumber = form.page
+            } {
+                label for: "search" { "Filter inventory" }
+                input id: "search" name: "search" type: "search" class: "nui-input" value: filterText maxlength: 64 {}
+                label for: "sortKey" { "Sort field" }
+                input id: "sortKey" name: "sortKey" class: "nui-input" list: "sort-fields" value: sortColumn required: true {}
+                datalist id: "sort-fields" { option value: "name" {} option value: "stock" {} }
+                label for: "order" { "Sort direction" }
+                input id: "order" name: "order" class: "nui-input" list: "sort-directions" value: sortDirection required: true {}
+                datalist id: "sort-directions" { option value: "asc" {} option value: "desc" {} }
+                label for: "page" { "Page index (starts at zero)" }
+                input id: "page" name: "page" type: "number" class: "nui-input" min: 0 max: 4096 value: pageNumber required: true {}
+                button type: "submit" class: "nui-button" { "Apply table query" }
+            }
+            p role: "status" { "Applied filter: " + filterText + " | Sort: " + sortColumn + " " + sortDirection + " | Requested page: " + pageNumber }
+            div class: "nui-table-scroll" role: "region" aria_label: "Inventory results" tabindex: 0 {
+                table id: "inventory-results" class: "nui-table" {
+                    caption { "Inventory (up to five rows per page)" }
+                    thead { tr { th scope: "col" { "Name" } th scope: "col" { "Stock" } } }
+                    tbody {
+                        rows(inventory,filterText,sortColumn,sortDirection,pageNumber,5,item) {
+                            tr { td { item.name } td { item.stock } }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+route "/commands" {
+    main class: "nui-root" {
+        div class: "nui-container nui-stack" {
+            h1 { "Search commands" }
+            form class: "nui-card" on.submit {
+                validate(query,0,64)
+                commandQuery = form.query
+            } {
+                label for: "query" { "Find a command" }
+                input id: "query" name: "query" type: "search" class: "nui-input" value: commandQuery maxlength: 64 {}
+                button type: "submit" class: "nui-button" { "Find" }
+            }
+            nav id: "command-results" aria_label: "Command results" class: "nui-stack" {
+                rows(commands,commandQuery,"label","asc",0,20,item) {
+                    a class: "nui-button nui-button-outline" href: item.href { item.label }
+                }
+            }
+            a href: "/" { "Back to inventory" }
+        }
+    }
+}
+route "/account" { main { h1 { "Account" } a href: "/commands" { "Back to commands" } } }
+route "/billing" { main { h1 { "Billing" } a href: "/commands" { "Back to commands" } } }

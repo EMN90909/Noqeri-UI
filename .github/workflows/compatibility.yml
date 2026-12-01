@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: EMN90909/Noqeri
-          ref: e36a03ce1422f0ea31af163abe7cefd942a6ed27
+          ref: 74559718d5e7bab7af986d225898b3daf480f0e3
           path: Noqeri
       - uses: actions/checkout@v4
         with:
@@ -58,16 +58,25 @@ jobs:
           NOQERI_WEB_BIN: /tmp/noqeri-native/noqeri-web
         run: |
           bash ../Noqeri/tests/scripts/web-declarative-controls.sh /tmp/noqeri-native/noqeri-web
+          bash ../Noqeri/tests/scripts/web-native-rows.sh /tmp/noqeri-native/noqeri-web
           bash scripts/native.sh build /tmp/nui-advanced examples/advanced/main.noqeri
       - name: Browser interaction checks
         working-directory: Noqeri-UI
+        env:
+          NOQERI_SOURCE: ../Noqeri
+          NOQERI_WEB_BIN: /tmp/noqeri-native/noqeri-web
+          NUI_SERVER_URL: http://127.0.0.1:8174/
         run: |
           python3 -m pip install playwright==1.56.0
           python3 -m playwright install --with-deps chromium firefox webkit
           python3 -m http.server 8173 --bind 127.0.0.1 --directory /tmp/nui-advanced &
           PID=$!
-          trap 'kill "$PID" || true' EXIT
+          bash scripts/native.sh serve 8174 examples/native-data/main.noqeri >/tmp/nui-data-server.log 2>&1 &
+          DATA_PID=$!
+          trap 'kill "$PID" "$DATA_PID" 2>/dev/null || true' EXIT
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8173/ >/dev/null && break; sleep 1; done
+          for i in $(seq 1 50); do curl -fsS http://127.0.0.1:8174/ >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8174/ >/dev/null || { cat /tmp/nui-data-server.log; exit 1; }
           python3 tests/browser.py
 
   package:
@@ -80,7 +89,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: EMN90909/Noqeri
-          ref: e36a03ce1422f0ea31af163abe7cefd942a6ed27
+          ref: 74559718d5e7bab7af986d225898b3daf480f0e3
           path: Noqeri
       - name: Build native package CLI
         run: |
