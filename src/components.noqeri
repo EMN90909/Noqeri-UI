@@ -747,3 +747,374 @@ component MotionStagger(text: string) {
     div class: "tern-stagger" { text }
 }
 
+
+// 0.4 native controls and application patterns (MIT).
+component TimeField(labelText: string, fieldId: string) {
+    div class: "nui-field" {
+        label for: fieldId class: "nui-label" { labelText }
+        input id: fieldId name: fieldId class: "nui-input" type: "time"  {}
+    }
+}
+
+component MonthField(labelText: string, fieldId: string) {
+    div class: "nui-field" {
+        label for: fieldId class: "nui-label" { labelText }
+        input id: fieldId name: fieldId class: "nui-input" type: "month"  {}
+    }
+}
+
+component WeekField(labelText: string, fieldId: string) {
+    div class: "nui-field" {
+        label for: fieldId class: "nui-label" { labelText }
+        input id: fieldId name: fieldId class: "nui-input" type: "week"  {}
+    }
+}
+
+component UrlField(labelText: string, fieldId: string) {
+    div class: "nui-field" {
+        label for: fieldId class: "nui-label" { labelText }
+        input id: fieldId name: fieldId class: "nui-input" type: "url" autocomplete: "url" {}
+    }
+}
+
+component ColorField(labelText: string, fieldId: string) {
+    div class: "nui-field" {
+        label for: fieldId class: "nui-label" { labelText }
+        input id: fieldId name: fieldId class: "nui-input" type: "color"  {}
+    }
+}
+
+component RangeField(labelText: string, fieldId: string) {
+    div class: "nui-field" {
+        label for: fieldId class: "nui-label" { labelText }
+        input id: fieldId name: fieldId class: "nui-input" type: "range" min: 0 max: 100 step: 1 value: 50 {}
+    }
+}
+
+component CurrencyField(labelText: string, fieldId: string) {
+    div class: "nui-field" {
+        label for: fieldId class: "nui-label" { labelText }
+        input id: fieldId name: fieldId class: "nui-input" type: "number" min: 0 step: "0.01" inputmode: "decimal" {}
+    }
+}
+
+component QuantityField(labelText: string, fieldId: string) {
+    div class: "nui-field" {
+        label for: fieldId class: "nui-label" { labelText }
+        input id: fieldId name: fieldId class: "nui-input" type: "number" min: 0 step: 1 inputmode: "numeric" {}
+    }
+}
+
+component RangeInput(labelText: string, fieldId: string, minimum: string, maximum: string, increment: string, current: string) {
+    div class: "nui-field" {
+        label for: fieldId class: "nui-label" { labelText }
+        input class: "nui-range" type: "range" id: fieldId name: fieldId min: minimum max: maximum step: increment value: current {}
+    }
+}
+
+component InputWithHelp(labelText: string, fieldId: string, hintId: string, hint: string) {
+    div class: "nui-field" {
+        label for: fieldId class: "nui-label" { labelText }
+        input class: "nui-input" type: "text" id: fieldId name: fieldId aria_describedby: hintId {}
+        small id: hintId class: "nui-field-help" { hint }
+    }
+}
+
+component InvalidInput(labelText: string, fieldId: string, errorId: string, message: string, current: string) {
+    div class: "nui-field" {
+        label for: fieldId class: "nui-label" { labelText }
+        input class: "nui-input nui-invalid" type: "text" id: fieldId name: fieldId value: current aria_invalid: "true" aria_describedby: errorId {}
+        p id: errorId class: "nui-field-error" { message }
+    }
+}
+
+component ReadOnlyValue(labelText: string, valueText: string) {
+    dl class: "nui-read-value" { dt { labelText } dd { valueText } }
+}
+
+component CheckedSwitch(labelText: string, fieldId: string) {
+    label class: "nui-choice nui-switch-label" for: fieldId {
+        input id: fieldId name: fieldId class: "nui-switch" role: "switch" type: "checkbox" checked: true {}
+        span { labelText }
+    }
+}
+
+component RadioGroupTwo(legendText: string, groupName: string, firstId: string, firstLabel: string, secondId: string, secondLabel: string) {
+    fieldset class: "nui-fieldset" aria_label: legendText {
+        p class: "nui-label" { legendText }
+        label class: "nui-choice" for: firstId { input type: "radio" class: "nui-radio" name: groupName id: firstId value: firstId checked: true {} span { firstLabel } }
+        label class: "nui-choice" for: secondId { input type: "radio" class: "nui-radio" name: groupName id: secondId value: secondId {} span { secondLabel } }
+    }
+}
+
+component SegmentedChoiceTwo(legendText: string, groupName: string, firstId: string, firstLabel: string, secondId: string, secondLabel: string) {
+    fieldset class: "nui-segmented" aria_label: legendText {
+        p class: "nui-label" { legendText }
+        div class: "nui-segments" {
+            label for: firstId { input type: "radio" name: groupName id: firstId value: firstId checked: true {} span { firstLabel } }
+            label for: secondId { input type: "radio" name: groupName id: secondId value: secondId {} span { secondLabel } }
+        }
+    }
+}
+
+component SkipLink(labelText: string, href: string) {
+    a class: "nui-skip-link" href: href { labelText }
+}
+
+component ActiveNavLink(labelText: string, href: string) {
+    a class: "nui-nav-link nui-current-link" href: href aria_current: "page" { labelText }
+}
+
+component ExternalLink(labelText: string, href: string) {
+    a class: "nui-inline-link" href: href target: "_blank" rel: "noopener noreferrer" { labelText + " (opens in new tab)" }
+}
+
+component LinkMenuTwo(titleText: string, firstLabel: string, firstHref: string, secondLabel: string, secondHref: string) {
+    details class: "nui-link-menu" {
+        summary class: "nui-button nui-button-outline" { titleText }
+        nav class: "nui-link-menu-content" aria_label: titleText {
+            a class: "nui-nav-link" href: firstHref { firstLabel }
+            a class: "nui-nav-link" href: secondHref { secondLabel }
+        }
+    }
+}
+
+component RouteTabsTwo(currentLabel: string, currentHref: string, otherLabel: string, otherHref: string) {
+    nav class: "nui-route-tabs" aria_label: "Sections" {
+        a class: "nui-tab nui-tab-active" href: currentHref aria_current: "page" { currentLabel }
+        a class: "nui-tab" href: otherHref { otherLabel }
+    }
+}
+
+component BreadcrumbsThree(firstLabel: string, firstHref: string, secondLabel: string, secondHref: string, currentLabel: string) {
+    nav class: "nui-breadcrumbs" aria_label: "Breadcrumb" {
+        ol class: "nui-breadcrumb-list" {
+            li { a class: "nui-breadcrumb-link" href: firstHref { firstLabel } }
+            li { a class: "nui-breadcrumb-link" href: secondHref { secondLabel } }
+            li aria_current: "page" { currentLabel }
+        }
+    }
+}
+
+component SearchForm(labelText: string, fieldId: string, actionUrl: string, buttonText: string) {
+    form class: "nui-search-form" method: "get" action: actionUrl role: "search" {
+        label class: "nui-sr-only" for: fieldId { labelText }
+        input type: "search" class: "nui-input" id: fieldId name: "q" placeholder: labelText {}
+        button type: "submit" class: "nui-button" { buttonText }
+    }
+}
+
+component DefinitionPair(firstTerm: string, firstValue: string, secondTerm: string, secondValue: string) {
+    dl class: "nui-definition-grid" {
+        div { dt { firstTerm } dd { firstValue } }
+        div { dt { secondTerm } dd { secondValue } }
+    }
+}
+
+component ImageCard(srcUrl: string, altText: string, titleText: string, description: string) {
+    article class: "nui-card nui-image-card" {
+        img class: "nui-card-image" src: srcUrl alt: altText {}
+        div class: "nui-card-body" { h3 class: "nui-h3" { titleText } p class: "nui-muted" { description } }
+    }
+}
+
+component FigureWithCaption(srcUrl: string, altText: string, captionText: string) {
+    figure class: "nui-figure" { img src: srcUrl alt: altText {} figcaption { captionText } }
+}
+
+component CodeBlock(languageLabel: string, sourceText: string) {
+    div class: "nui-code-block" {
+        p class: "nui-code-language" { languageLabel }
+        pre { code { sourceText } }
+    }
+}
+
+component AvatarImage(srcUrl: string, altText: string) {
+    img class: "nui-avatar-image" src: srcUrl alt: altText {}
+}
+
+component AvatarGroupThree(first: string, second: string, third: string, groupLabel: string) {
+    div class: "nui-avatar-group" role: "group" aria_label: groupLabel {
+        span class: "nui-avatar" { first }
+        span class: "nui-avatar" { second }
+        span class: "nui-avatar" { third }
+    }
+}
+
+component StatusDot(labelText: string) {
+    span class: "nui-status-dot" { span class: "nui-dot" aria_hidden: "true" {} span { labelText } }
+}
+
+component StatTrend(labelText: string, valueText: string, trendText: string) {
+    article class: "nui-card nui-stat-trend" {
+        p class: "nui-muted" { labelText }
+        strong class: "nui-stat-value" { valueText }
+        p class: "nui-caption" { trendText }
+    }
+}
+
+component DataTableTwo(captionText: string, firstHeader: string, secondHeader: string, firstA: string, firstB: string, secondA: string, secondB: string) {
+    div class: "nui-table-scroll" tabindex: 0 role: "region" aria_label: captionText {
+        table class: "nui-table nui-table-v4" {
+            caption { captionText }
+            thead { tr { th { firstHeader } th { secondHeader } } }
+            tbody { tr { td { firstA } td { firstB } } tr { td { secondA } td { secondB } } }
+        }
+    }
+}
+
+component KeyValueCard(titleText: string, firstLabel: string, firstValue: string, secondLabel: string, secondValue: string) {
+    article class: "nui-card" {
+        h3 class: "nui-h3" { titleText }
+        dl class: "nui-definition-grid" { div { dt { firstLabel } dd { firstValue } } div { dt { secondLabel } dd { secondValue } } }
+    }
+}
+
+component InlineNotice(message: string) {
+    p class: "nui-inline-notice" role: "status" { message }
+}
+
+component NotificationCard(titleText: string, message: string, timeText: string) {
+    article class: "nui-notification-card" {
+        strong { titleText } p { message } small class: "nui-muted" { timeText }
+    }
+}
+
+component ErrorStateAction(titleText: string, message: string, actionText: string, href: string) {
+    section class: "nui-empty-action" {
+        h2 class: "nui-h3" { titleText } p { message }
+        a class: "nui-button nui-button-outline" href: href { actionText }
+    }
+}
+
+component EmptyStateAction(titleText: string, message: string, actionText: string, href: string) {
+    section class: "nui-empty-action" {
+        h2 class: "nui-h3" { titleText } p { message }
+        a class: "nui-button" href: href { actionText }
+    }
+}
+
+component SkeletonAvatar() {
+    span class: "nui-skeleton-avatar" aria_hidden: "true" {}
+}
+
+component SkeletonTable() {
+    div class: "nui-skeleton-table" aria_hidden: "true" {
+        div {} div {} div {} div {}
+    }
+}
+
+component AccordionTwo(firstTitle: string, firstBody: string, secondTitle: string, secondBody: string) {
+    div class: "nui-accordion-set" {
+        details class: "nui-accordion-item" { summary { firstTitle } p { firstBody } }
+        details class: "nui-accordion-item" { summary { secondTitle } p { secondBody } }
+    }
+}
+
+component HintDisclosure(labelText: string, hint: string) {
+    details class: "nui-hint-disclosure" {
+        summary { labelText } p { hint }
+    }
+}
+
+component ActionDisclosure(titleText: string, message: string, actionLabel: string, href: string) {
+    details class: "nui-action-disclosure" {
+        summary class: "nui-button nui-button-outline" { titleText }
+        div class: "nui-disclosure-content" { p { message } a class: "nui-button" href: href { actionLabel } }
+    }
+}
+
+component Prose(titleText: string, bodyText: string) {
+    article class: "nui-prose" { h2 { titleText } p { bodyText } }
+}
+
+component Abbreviation(shortText: string, fullText: string) {
+    abbr title: fullText { shortText }
+}
+
+component SectionLabel(labelText: string) {
+    div class: "nui-section-label" { span { labelText } }
+}
+
+component HorizontalRule() {
+    hr class: "nui-rule" {}
+}
+
+component SplitFeature(eyebrowText: string, titleText: string, bodyText: string, actionLabel: string, href: string) {
+    section class: "nui-split-feature" {
+        div { p class: "nui-eyebrow" { eyebrowText } h2 class: "nui-h2" { titleText } }
+        div { p { bodyText } a class: "nui-button" href: href { actionLabel } }
+    }
+}
+
+component PricingCard(planName: string, priceText: string, description: string, actionLabel: string, href: string) {
+    article class: "nui-card nui-pricing-card" {
+        h3 class: "nui-h3" { planName } strong class: "nui-stat-value" { priceText }
+        p class: "nui-muted" { description } a class: "nui-button" href: href { actionLabel }
+    }
+}
+
+// Opt-in advanced browser adapter components; markup remains native.
+component ModalTrigger(labelText: string, titleText: string, bodyText: string) {
+    details data_nui_modal: "modal" class: "nui-advanced-disclosure" {
+        summary class: "nui-button" { labelText }
+        section { h2 { titleText } p { bodyText } }
+    }
+}
+component DrawerTrigger(labelText: string, titleText: string, bodyText: string) {
+    details data_nui_modal: "drawer" class: "nui-advanced-disclosure" {
+        summary class: "nui-button nui-button-outline" { labelText }
+        section { h2 { titleText } p { bodyText } }
+    }
+}
+component PopoverTrigger(labelText: string, bodyText: string) {
+    details data_nui_popover: "true" class: "nui-advanced-disclosure" {
+        summary class: "nui-button nui-button-outline" { labelText }
+        div { bodyText }
+    }
+}
+component TooltipText(labelText: string, hint: string) {
+    span class: "nui-tooltip-anchor" tabindex: 0 data_nui_tooltip: hint { labelText }
+}
+component SearchableSelect(labelText: string, fieldId: string, a: string, b: string, c: string) {
+    div class: "nui-field" data_nui_combo: "true" {
+        label class: "nui-label" for: fieldId { labelText }
+        select class: "nui-select" id: fieldId name: fieldId {
+            option value: a { a }
+            option value: b { b }
+            option value: c { c }
+        }
+    }
+}
+component DateRange(labelText: string, startId: string, endId: string) {
+    fieldset class: "nui-fieldset" aria_label: labelText data_nui_dates: "true" {
+        p class: "nui-label" { labelText }
+        label for: startId { "Start date" }
+        input type: "date" id: startId name: startId class: "nui-input" required: true {}
+        label for: endId { "End date" }
+        input type: "date" id: endId name: endId class: "nui-input" required: true {}
+    }
+}
+component PlainEditor(labelText: string, fieldId: string) {
+    div class: "nui-field" data_nui_editor: "true" {
+        label for: fieldId class: "nui-label" { labelText }
+        textarea id: fieldId name: fieldId class: "nui-textarea" {}
+    }
+}
+component ChartBarThree(titleText: string, a: string, av: string, b: string, bv: string, c: string, cv: string) {
+    figure class: "nui-card" data_nui_chart: "bar" {
+        figcaption { titleText }
+        table { tbody {
+            tr { th { a } td { av } }
+            tr { th { b } td { bv } }
+            tr { th { c } td { cv } }
+        } }
+    }
+}
+component CarouselThree(labelText: string, a: string, b: string, c: string) {
+    section class: "nui-card" aria_label: labelText data_nui_carousel: "true" {
+        article { a }
+        article { b }
+        article { c }
+    }
+}

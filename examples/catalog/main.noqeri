@@ -1,0 +1,57 @@
+// SPDX-License-Identifier: MIT
+// Executable smoke showcase for every 0.4 export.
+import "noqeri/ui" as ui
+route "/" {
+    main class: "nui-root nui-theme-blue" {
+        div class: "nui-container nui-stack" {
+            h1 { "Noqeri UI 0.4 component showcase" }
+            ui.TimeField("Example TimeField", "v4_timefield")
+            ui.MonthField("Example MonthField", "v4_monthfield")
+            ui.WeekField("Example WeekField", "v4_weekfield")
+            ui.UrlField("Example UrlField", "v4_urlfield")
+            ui.ColorField("Example ColorField", "v4_colorfield")
+            ui.RangeField("Example RangeField", "v4_rangefield")
+            ui.CurrencyField("Example CurrencyField", "v4_currencyfield")
+            ui.QuantityField("Example QuantityField", "v4_quantityfield")
+            ui.RangeInput("Volume", "v4_volume", "0", "100", "5", "40")
+            ui.InputWithHelp("Account", "v4_account", "v4_hint", "Your public account name")
+            ui.InvalidInput("Handle", "v4_handle", "v4_error", "Already taken", "alex")
+            ui.ReadOnlyValue("Account ID", "A-100")
+            ui.CheckedSwitch("Notifications", "v4_notifications")
+            ui.RadioGroupTwo("Delivery", "v4_delivery", "v4_pickup", "Pickup", "v4_ship", "Shipping")
+            ui.SegmentedChoiceTwo("Billing period", "v4_period", "v4_monthly", "Monthly", "v4_yearly", "Yearly")
+            ui.SkipLink("Skip to content", "#content")
+            ui.ActiveNavLink("Overview", "/")
+            ui.ExternalLink("Documentation", "https://example.com")
+            ui.LinkMenuTwo("Account", "Profile", "/profile", "Settings", "/settings")
+            ui.RouteTabsTwo("Overview", "/", "Settings", "/settings")
+            ui.BreadcrumbsThree("Home", "/", "Projects", "/projects", "Details")
+            ui.SearchForm("Search docs", "v4_search", "/search", "Search")
+            ui.DefinitionPair("Region", "East Africa", "Status", "Active")
+            ui.ImageCard("/image.png", "Mountain", "Landscape", "Photo credit")
+            ui.FigureWithCaption("/image.png", "Landscape", "Figure one")
+            ui.CodeBlock("Noqeri", "let total = 42")
+            ui.AvatarImage("/avatar.png", "Alex")
+            ui.AvatarGroupThree("AL", "KM", "JD", "Three members")
+            ui.StatusDot("Online")
+            ui.StatTrend("Revenue", "$12,450", "Up 8% this month")
+            ui.DataTableTwo("Inventory", "Item", "Stock", "Pens", "12", "Books", "7")
+            ui.KeyValueCard("Account", "Plan", "Pro", "Region", "EU")
+            ui.InlineNotice("Changes saved")
+            ui.NotificationCard("New update", "Your report is available", "Just now")
+            ui.ErrorStateAction("Unable to load", "Try again", "Retry", "/")
+            ui.EmptyStateAction("No projects", "Create your first project", "Create", "/new")
+            ui.SkeletonAvatar()
+            ui.SkeletonTable()
+            ui.AccordionTwo("First question", "First answer", "Second question", "Second answer")
+            ui.HintDisclosure("More information", "Helpful information")
+            ui.ActionDisclosure("Details", "Manage your account", "Open settings", "/settings")
+            ui.Prose("About", "Readable long-form content.")
+            ui.Abbreviation("SSR", "Server-side rendering")
+            ui.SectionLabel("Account settings")
+            ui.HorizontalRule()
+            ui.SplitFeature("Introducing", "Native UI", "Build without a frontend runtime.", "Learn", "/docs")
+            ui.PricingCard("Pro", "$19 / month", "For teams", "Choose plan", "/plans")
+        }
+    }
+}
