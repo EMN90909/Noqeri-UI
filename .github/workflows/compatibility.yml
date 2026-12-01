@@ -67,3 +67,47 @@ jobs:
           trap 'kill "$PID" || true' EXIT
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8173/ >/dev/null && break; sleep 1; done
           python3 tests/browser.py
+
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Noqeri-UI
+      - uses: actions/checkout@v4
+        with:
+          repository: EMN90909/Noqeri
+          ref: dc39abb579ca4e9ac6ae4d38b63413e096b0839a
+          path: Noqeri
+      - name: Build official native package CLI
+        run: |
+          cmake -S Noqeri -B /tmp/noqeri-pkg-build -DCMAKE_BUILD_TYPE=Release -DNOQERI_GRAPHICS_PORTABLE_BUILD=ON
+          cmake --build /tmp/noqeri-pkg-build --target noqeri-pkg -j2
+          /tmp/noqeri-pkg-build/noqeri-pkg --selftest
+      - name: Pack and verify immutable Nodule
+        run: |
+          mkdir -p /tmp/nodule
+          /tmp/noqeri-pkg-build/noqeri-pkg pack Noqeri-UI /tmp/nodule/noqeri-components-0.0.3.ndl
+          /tmp/noqeri-pkg-build/noqeri-pkg pack Noqeri-UI /tmp/duplicate.ndl
+          cmp /tmp/nodule/noqeri-components-0.0.3.ndl /tmp/duplicate.ndl
+          python3 - <<'PY'
+          import tarfile, hashlib, pathlib, base64
+          p=pathlib.Path('/tmp/nodule/noqeri-components-0.0.3.ndl')
+          b=p.read_bytes()
+          with tarfile.open(p,'r:gz') as t:
+              members=t.getmembers()
+              manifest=t.extractfile('package.noqeri').read()
+              assert b'version: "0.0.3"' in manifest
+              assert 'src/components.noqeri' in t.getnames()
+              assert 'browser/noqeri-ui.mjs' in t.getnames()
+              print('NDL_META', hashlib.sha256(b).hexdigest(),len(b),sum(m.isfile() for m in members))
+          # Public source archive; transport the exact CLI bytes to the registry publisher.
+          for i in range(0,len(b),1800):
+              print('NDL_CHUNK',i//1800,base64.b64encode(b[i:i+1800]).decode())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: noqeri-components-0.0.3
+          path: /tmp/nodule/noqeri-components-0.0.3.ndl
+          if-no-files-found: error

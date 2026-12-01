@@ -4,7 +4,7 @@ A **Noqeri-native UI system** combining **185 Noqeri UI components** with **20 N
 
 **No JavaScript, TypeScript, Node.js, npm or frontend runtime dependency** is used by default to build the native static pages or perform the server-driven demo actions. No JSX, React or CSS framework required. The native compiler generates browser-standard HTML and CSS.
 
-> Release: **0.5.0 experimental**. Native Noqeri component rendering is presently a C++ bootstrap feature. True `import "noqeri/components"` resolution in the native web DSL is **not yet supported**. The supported approach uses Noqeri's `NOQERI_WEB_UI_PATH` to load the component bundle. The CLI, registry utility imports and compiler are distinct language frontends.
+> Release: **0.0.3 experimental**. Native Noqeri component rendering is presently a C++ bootstrap feature. True `import "noqeri/components"` resolution in the native web DSL is **not yet supported**. The supported approach uses Noqeri's `NOQERI_WEB_UI_PATH` to load the component bundle. The CLI, registry utility imports and compiler are distinct language frontends.
 
 ## Build a static Noqeri UI site
 
@@ -87,7 +87,7 @@ CI runs Noqeri's actual native compiler, validates output contains no JavaScript
 
 ## Registry
 
-Package: `noqeri/components@0.5.0`. The registry is source-index-backed; publication requires a separate versioned package and index update; this repository commit alone is not a registry release. **Package installation alone does not yet resolve native web component imports.** Use the native bundling approach above until that compiler limitation is addressed.
+Package: `noqeri/components@0.0.3`. The registry is source-index-backed; publication requires a separate versioned package and index update; this repository commit alone is not a registry release. **Package installation alone does not yet resolve native web component imports.** Use the native bundling approach above until that compiler limitation is addressed.
 
 ## Licensing
 
@@ -100,3 +100,9 @@ New Noqeri-UI components and styles: MIT (`LICENSE`). Registry modules: MIT per 
 ## Optional advanced browser adapter
 
 See [advanced interactive components](docs/ADVANCED.md). Explicit opt-in adds one first-party browser ES module; the native build remains JavaScript-free. This is not full Mantine parity. Scroll virtualization is available for fixed-height text rows. The catalog, installation script, and cross-browser smoke suite are included. Registry publication is separate.
+
+## SDK packaging
+
+`noqeri pkg pack . dist/noqeri-components-0.0.3.ndl`
+
+Install the exact requested version using `noqeri pkg add noqeri/components@0.0.3` after publication. Existing higher-numbered releases remain unchanged.
