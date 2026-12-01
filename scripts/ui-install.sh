@@ -6,5 +6,5 @@ mkdir -p "$APP/vendor"
 TARGET="$APP/vendor/noqeri-ui"
 if [[ -e "$TARGET" || -L "$TARGET" ]]; then echo "Refusing to overwrite $TARGET" >&2; exit 1; fi
 mkdir "$TARGET"
-for f in src styles.css browser scripts docs examples tests vendor package.noqeri project.nqon nodules.toml LICENSE README.md; do cp -R "$ROOT/$f" "$TARGET/"; done
+for f in src styles.css scripts docs examples tests vendor package.noqeri project.nqon nodules.toml LICENSE README.md; do cp -R "$ROOT/$f" "$TARGET/"; done
 printf 'Installed Noqeri UI source at %s\n' "$TARGET"

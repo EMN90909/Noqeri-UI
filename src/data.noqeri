@@ -1,0 +1,67 @@
+// SPDX-License-Identifier: MIT
+// Pure Noqeri data operations for native server handlers. No allocation or DOM host.
+// The caller owns the input and output slices; sort is stable and bounded by input length.
+module noqeri.components.data
+function uiAsciiFold(c: u8): u8 {
+    if c >= 65 as u8 && c <= 90 as u8 { return c + 32 as u8 }
+    return c
+}
+export function uiContainsAscii(text: []u8, query: []u8): bool {
+    if len(query) == 0 as usize { return true }
+    if len(query) > len(text) { return false }
+    let i: usize = 0 as usize
+    while i <= len(text) - len(query) {
+        let j: usize = 0 as usize
+        while j < len(query) && uiAsciiFold(text[i + j]) == uiAsciiFold(query[j]) { j = j + 1 as usize }
+        if j == len(query) { return true }
+        i = i + 1 as usize
+    }
+    return false
+}
+// Stable index sort for bounded pages. Preserves input keys and handles ties.
+export function uiSortNumeric(keys: []i64, order: []usize, descending: bool): bool {
+    if len(order) < len(keys) { return false }
+    let i: usize = 0 as usize
+    while i < len(keys) { order[i] = i i = i + 1 as usize }
+    i = 1 as usize
+    while i < len(keys) {
+        let item: usize = order[i]
+        let j: usize = i
+        while j > 0 as usize {
+            let prev: usize = order[j - 1 as usize]
+            if (descending && keys[prev] >= keys[item]) || (!descending && keys[prev] <= keys[item]) { break }
+            order[j] = prev
+            j = j - 1 as usize
+        }
+        order[j] = item
+        i = i + 1 as usize
+    }
+    return true
+}
+// Page boundaries are clamped without overflowing multiplication.
+export function uiPageStart(total: usize, page: usize, size: usize): usize {
+    if size == 0 as usize { return 0 as usize }
+    if page > total / size { return total }
+    return page * size
+}
+export function uiPageEnd(total: usize, page: usize, size: usize): usize {
+    let start: usize = uiPageStart(total,page,size)
+    if size > total - start { return total }
+    return start + size
+}
+export function uiDateValid(year: usize, month: usize, day: usize): bool {
+    if year == 0 as usize || month == 0 as usize || month > 12 as usize || day == 0 as usize { return false }
+    let maximum: usize = 31 as usize
+    if month == 4 as usize || month == 6 as usize || month == 9 as usize || month == 11 as usize { maximum = 30 as usize }
+    if month == 2 as usize {
+        maximum = 28 as usize
+        if year % (400 as usize) == 0 as usize || (year % (4 as usize) == 0 as usize && year % (100 as usize) != 0 as usize) { maximum = 29 as usize }
+    }
+    return day <= maximum
+}
+export function uiDateRangeValid(sy: usize, sm: usize, sd: usize, ey: usize, em: usize, ed: usize): bool {
+    if !uiDateValid(sy,sm,sd) || !uiDateValid(ey,em,ed) { return false }
+    if sy != ey { return sy < ey }
+    if sm != em { return sm < em }
+    return sd <= ed
+}
