@@ -19,12 +19,12 @@ Open http://localhost:8173. Native fallback markup remains available when using 
 | PlainEditor | Markdown formatting tools and escaped text-node preview, not WYSIWYG |
 | ChartBarThree | Interactive SVG bars, keyboard controls and semantic data table |
 | CarouselThree | Manual previous/next, no autoplay |
-| Advanced table | Client sorting, filtering and bounded page window (50 rows), not scroll virtualization |
+| Advanced table | Client sorting, filtering, 50-row pagination and opt-in fixed-height scroll virtualization |
 | Command palette | Searchable links and keyboard navigation |
 | Reactive primitive | Browser adapter signal(initial), get/set/subscribe/unsubscribe |
 | Motion | IntersectionObserver entry animation with reduced-motion respect |
 
-Arbitrary native component slots, true scrolling virtualization, multi-series charts, rich document editing and direct compiler package imports still require upstream implementation. The adapter uses textContent and DOM nodes, never interpolated innerHTML. Host apps must validate submitted data. Test coverage is a smoke suite, not an accessibility certification.
+Native component slots have a separate compiler pull request (Noqeri #151). Multi-series charts, full rich document editing and direct compiler package imports remain incomplete. For text-only fixed-height rows, set data_nui_table: "virtual"; use pagination for variable-height rows or interactive cells. Virtualization bounds mounted rows, not the original payload or in-memory dataset. The adapter uses textContent and DOM nodes, never interpolated innerHTML. Host apps must validate submitted data. Test coverage is a smoke suite, not an accessibility certification.
 
 ## Installation and packaging
 

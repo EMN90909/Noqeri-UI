@@ -339,3 +339,11 @@
  .nui-native-dialog[open] {animation:nui-enter-v4 .2s ease-out}
  .nui-revealed {animation:nui-enter-v4 .45s ease-out both}
 }
+
+/* Fixed-height, text-only scroll virtualization. Use pagination for variable-height content. */
+.nui-virtual-viewport {height:20rem;overflow:auto;max-width:100%;overflow-anchor:none}
+.nui-virtual-table {border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed}
+.nui-virtual-table thead {position:sticky;top:0;background:var(--nui-surface);z-index:1}
+.nui-virtual-table tbody tr:not(.nui-virtual-spacer) {height:40px}
+.nui-virtual-table tbody tr:not(.nui-virtual-spacer) td {height:40px;max-height:40px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 .5rem;line-height:20px}
+.nui-virtual-table .nui-virtual-spacer td {padding:0;border:0;line-height:0}

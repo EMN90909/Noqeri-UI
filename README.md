@@ -99,4 +99,4 @@ New Noqeri-UI components and styles: MIT (`LICENSE`). Registry modules: MIT per 
 
 ## Optional advanced browser adapter
 
-See [advanced interactive components](docs/ADVANCED.md). Explicit opt-in adds one first-party browser ES module; the native build remains JavaScript-free. This is not full Mantine parity. The catalog, installation script, and cross-browser smoke suite are included. Registry publication is separate.
+See [advanced interactive components](docs/ADVANCED.md). Explicit opt-in adds one first-party browser ES module; the native build remains JavaScript-free. This is not full Mantine parity. Scroll virtualization is available for fixed-height text rows. The catalog, installation script, and cross-browser smoke suite are included. Registry publication is separate.
