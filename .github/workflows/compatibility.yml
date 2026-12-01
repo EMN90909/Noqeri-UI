@@ -46,7 +46,7 @@ jobs:
       - name: Confirm repository is script-runtime-free
         working-directory: Noqeri-UI
         run: |
-          if find . -path './.git' -prune -o -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.jsx' -o -name '*.ts' -o -name '*.tsx' \) | grep -q .; then
+          if find . -path './.git' -prune -o -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.jsx' -o -name '*.ts' -o -name '*.tsx' \) -print | grep -q .; then
             echo "Unexpected JavaScript or TypeScript source" >&2
             exit 1
           fi
