@@ -1053,3 +1053,68 @@ component PricingCard(planName: string, priceText: string, description: string, 
         p class: "nui-muted" { description } a class: "nui-button" href: href { actionLabel }
     }
 }
+
+// Opt-in advanced browser adapter components; markup remains native.
+component ModalTrigger(labelText: string, titleText: string, bodyText: string) {
+    details data_nui_modal: "modal" class: "nui-advanced-disclosure" {
+        summary class: "nui-button" { labelText }
+        section { h2 { titleText } p { bodyText } }
+    }
+}
+component DrawerTrigger(labelText: string, titleText: string, bodyText: string) {
+    details data_nui_modal: "drawer" class: "nui-advanced-disclosure" {
+        summary class: "nui-button nui-button-outline" { labelText }
+        section { h2 { titleText } p { bodyText } }
+    }
+}
+component PopoverTrigger(labelText: string, bodyText: string) {
+    details data_nui_popover: "true" class: "nui-advanced-disclosure" {
+        summary class: "nui-button nui-button-outline" { labelText }
+        div { bodyText }
+    }
+}
+component TooltipText(labelText: string, hint: string) {
+    span class: "nui-tooltip-anchor" tabindex: 0 data_nui_tooltip: hint { labelText }
+}
+component SearchableSelect(labelText: string, fieldId: string, a: string, b: string, c: string) {
+    div class: "nui-field" data_nui_combo: "true" {
+        label class: "nui-label" for: fieldId { labelText }
+        select class: "nui-select" id: fieldId name: fieldId {
+            option value: a { a }
+            option value: b { b }
+            option value: c { c }
+        }
+    }
+}
+component DateRange(labelText: string, startId: string, endId: string) {
+    fieldset class: "nui-fieldset" aria_label: labelText data_nui_dates: "true" {
+        p class: "nui-label" { labelText }
+        label for: startId { "Start date" }
+        input type: "date" id: startId name: startId class: "nui-input" required: true {}
+        label for: endId { "End date" }
+        input type: "date" id: endId name: endId class: "nui-input" required: true {}
+    }
+}
+component PlainEditor(labelText: string, fieldId: string) {
+    div class: "nui-field" data_nui_editor: "true" {
+        label for: fieldId class: "nui-label" { labelText }
+        textarea id: fieldId name: fieldId class: "nui-textarea" {}
+    }
+}
+component ChartBarThree(titleText: string, a: string, av: string, b: string, bv: string, c: string, cv: string) {
+    figure class: "nui-card" data_nui_chart: "bar" {
+        figcaption { titleText }
+        table { tbody {
+            tr { th { a } td { av } }
+            tr { th { b } td { bv } }
+            tr { th { c } td { cv } }
+        } }
+    }
+}
+component CarouselThree(labelText: string, a: string, b: string, c: string) {
+    section class: "nui-card" aria_label: labelText data_nui_carousel: "true" {
+        article { a }
+        article { b }
+        article { c }
+    }
+}

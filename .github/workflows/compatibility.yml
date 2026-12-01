@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: EMN90909/noqeri-registry
-          ref: main
+          ref: d7f38470da879a15dc28ff99f2dc388d62f0366e
           path: noqeri-registry
       - name: Assert vendored registry modules match pinned source
         working-directory: Noqeri-UI
@@ -43,10 +43,27 @@ jobs:
           NOQERI_WEB_BIN: /tmp/noqeri-native/noqeri-web
           NOQERI_BIN: /tmp/noqeri-native/noqeri
         run: bash scripts/test-native.sh
-      - name: Confirm JavaScript sources removed
+      - name: Confirm JavaScript stays isolated to optional adapter
         working-directory: Noqeri-UI
         run: |
-          if find . -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.jsx' -o -name '*.ts' -o -name '*.tsx' \) | grep -q .; then
-            echo "JavaScript or TypeScript source files remain" >&2
+          if find src vendor examples -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.jsx' -o -name '*.ts' -o -name '*.tsx' \) | grep -q .; then
+            echo "Unexpected JavaScript or TypeScript in native sources" >&2
             exit 1
           fi
+
+      - name: Build opt-in advanced catalog
+        working-directory: Noqeri-UI
+        env:
+          NOQERI_SOURCE: ../Noqeri
+          NOQERI_WEB_BIN: /tmp/noqeri-native/noqeri-web
+        run: bash scripts/build-enhanced.sh /tmp/nui-advanced
+      - name: Browser interaction checks
+        working-directory: Noqeri-UI
+        run: |
+          python3 -m pip install playwright==1.51.0
+          python3 -m playwright install --with-deps chromium firefox webkit
+          python3 -m http.server 8173 --bind 127.0.0.1 --directory /tmp/nui-advanced &
+          PID=$!
+          trap 'kill "$PID" || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8173/ >/dev/null && break; sleep 1; done
+          python3 tests/browser.py

@@ -1,0 +1,27 @@
+import "noqeri/ui" as ui
+route "/" {
+ main class: "nui-root nui-theme-blue" {
+  div class: "nui-container nui-stack" {
+   h1 { "Advanced Noqeri UI interactive catalog" }
+   ui.ModalTrigger("Open modal", "Account dialog", "Native browser modal with focus return.")
+   ui.DrawerTrigger("Open drawer", "Settings", "Native dialog aligned to the right.")
+   ui.PopoverTrigger("Open popover", "Click outside to dismiss.")
+   ui.TooltipText("Help", "Keyboard and pointer help.")
+   ui.SearchableSelect("Country", "country", "Kenya", "Uganda", "Tanzania")
+   ui.DateRange("Booking dates", "start", "end")
+   ui.PlainEditor("Notes", "notes")
+   ui.ChartBarThree("Monthly sales", "Jan", "12", "Feb", "30", "Mar", "20")
+   ui.CarouselThree("Highlights", "Slide one", "Slide two", "Slide three")
+   div data_nui_table: "true" {
+    table class: "nui-table" {
+     caption { "Inventory" }
+     thead { tr { th { "Name" } th { "Stock" } } }
+     tbody { tr { td { "Zebra" } td { "2" } } tr { td { "Apple" } td { "10" } } tr { td { "Banana" } td { "3" } } }
+    }
+   }
+   nav data_nui_command: "true" { a href: "#one" { "Account" } a href: "#two" { "Billing" } }
+   section id: "one" data_nui_reveal: "true" { h2 { "Account" } }
+   section id: "two" { h2 { "Billing" } }
+  }
+ }
+}
