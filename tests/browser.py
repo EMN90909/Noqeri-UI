@@ -27,7 +27,8 @@ with sync_playwright() as p:
         page.get_by_role("button",name="Name",exact=True).click()
         expect(page.locator("[data-nui-table=true] table").locator("tbody tr").first).to_contain_text("Apple")
         page.locator("[data-nui-table=true]").get_by_role("searchbox",name="Filter table").fill("Zebra")
-        expect(page.locator("table").last.locator("tbody tr")).to_have_count(1)
+        expect(page.locator("[data-nui-table=true] table tbody tr")).to_have_count(1)
+        expect(page.locator("[data-nui-table=true] table tbody tr")).to_contain_text("Zebra")
         viewport=page.locator(".nui-virtual-viewport")
         assert viewport.locator("tbody tr:not(.nui-virtual-spacer)").count()<40
         viewport.evaluate("(el) => el.scrollTop = 4000")
