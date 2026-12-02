@@ -352,3 +352,20 @@
  }
 }
 @media(prefers-reduced-motion:reduce) {.nui-native-carousel{scroll-behavior:auto}.nui-scroll-reveal{animation:none}}
+
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration:220ms; animation-timing-function:cubic-bezier(.2,.75,.25,1); }
+.nui-motion-interactive { transition: transform 160ms ease, opacity 160ms ease; }
+@media (hover:hover) { .nui-motion-interactive:hover { transform: translateY(-2px); } }
+.nui-motion-interactive:active { transform: scale(.98); }
+@supports selector(:has(*)) {
+  .nui-route-deck > .nui-route-panel:not(:first-child) { display: none; }
+  .nui-route-deck:has(> .nui-route-panel:target) > .nui-route-panel:not(:target) { display: none; }
+  .nui-route-deck > .nui-route-panel:target { display: block; animation: nui-enter-v4 220ms ease both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation:none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation:none!important; }
+  .nui-motion-interactive { transition:none!important; transform:none!important; }
+  .nui-route-deck > .nui-route-panel:target { animation:none!important; }
+}
