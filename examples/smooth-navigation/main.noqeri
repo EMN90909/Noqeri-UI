@@ -1,0 +1,20 @@
+import noqeri/ui as ui
+route "/" {
+    main class: "nui-root" {
+        nav aria_label: "Views" {
+            ui.MotionLink("Home", "#home")
+            ui.MotionLink("Settings", "#settings")
+            ui.MotionLink("About page", "/about")
+        }
+        div class: "nui-route-deck" {
+            ui.RoutePanel("home", "Home", "Native same-document switching.")
+            ui.RoutePanel("settings", "Settings", "No browser script needed for these panels.")
+        }
+    }
+}
+route "/about" {
+    main class: "nui-root" {
+        ui.Heading("About")
+        ui.MotionLink("Home", "/")
+    }
+}

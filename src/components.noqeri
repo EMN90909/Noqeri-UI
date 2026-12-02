@@ -1209,3 +1209,14 @@ component NativeCommandMenu(menuId: string, labelText: string, a: string, ah: st
         }
     }
 }
+
+// Native hash navigation. IDs must be unique in the document.
+component MotionLink(labelText: string, href: string) {
+    a class: "nui-nav-link nui-motion-interactive" href: href { labelText }
+}
+component RoutePanel(panelId: string, titleText: string, bodyText: string) {
+    section id: panelId class: "nui-route-panel" {
+        h2 class: "nui-h2" { titleText }
+        p class: "nui-text" { bodyText }
+    }
+}

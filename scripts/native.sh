@@ -7,8 +7,8 @@ NOQERI_WEB_BIN="${NOQERI_WEB_BIN:-$NOQERI_SOURCE/build/noqeri-web}"
 MODE="${1:-build}"
 DEST="${2:-$ROOT/dist/native}"
 APP_SOURCE="${3:-}"
-if [[ "$MODE" != "build" && "$MODE" != "serve" ]]; then
-  echo "Usage: bash scripts/native.sh [build output-directory [app.noqeri] | serve port [app.noqeri]]" >&2
+if [[ "$MODE" != "build" && "$MODE" != "build-soft" && "$MODE" != "serve" ]]; then
+  echo "Usage: bash scripts/native.sh [build|build-soft output-directory [app.noqeri] | serve port [app.noqeri]]" >&2
   exit 2
 fi
 if [[ ! -x "$NOQERI_WEB_BIN" ]]; then
@@ -41,22 +41,22 @@ if [[ -n "$APP_SOURCE" ]]; then
     exit 2
   fi
 else
-  if [[ "$MODE" == "build" ]]; then
+  if [[ "$MODE" == "build" || "$MODE" == "build-soft" ]]; then
     APP_SOURCE="$ROOT/examples/native/main.noqeri"
   else
     APP_SOURCE="$ROOT/examples/native-actions/main.noqeri"
   fi
 fi
 # The native compiler embeds custom CSS into its generated same-origin theme.css.
-# It never loads client-side JavaScript.
+# build is zero JS; build-soft explicitly opts into the compiler browser router.
 {
   printf 'style """\n'
   cat "$ROOT/styles.css"
   printf '\n"""\n'
   cat "$APP_SOURCE"
 } > "$TMP/app/main.noqeri"
-if [[ "$MODE" == "build" ]]; then
-  NOQERI_WEB_UI_PATH="$TMP/ui.noqeri" "$NOQERI_WEB_BIN" build "$TMP/app" "$DEST"
+if [[ "$MODE" == "build" || "$MODE" == "build-soft" ]]; then
+  NOQERI_WEB_UI_PATH="$TMP/ui.noqeri" "$NOQERI_WEB_BIN" "$MODE" "$TMP/app" "$DEST"
 else
   NOQERI_WEB_REACTIVE=0 NOQERI_WEB_UI_PATH="$TMP/ui.noqeri" "$NOQERI_WEB_BIN" serve-app "$TMP/app" "$DEST" "$TMP/state.nqkv"
 fi

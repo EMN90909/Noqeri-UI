@@ -50,3 +50,7 @@ New versions must be published separately to preserve immutable releases.
 
 ## Licensing
 Noqeri UI and pinned vendor modules are MIT, with attribution in vendor/README.md. Core components loaded from the compiler remain Apache-2.0.
+
+## Smooth navigation
+
+`MotionLink` uses a regular accessible anchor with hover/press transitions. For same-document zero-JS switching, put `RoutePanel` components (unique IDs) inside a `nui-route-deck` and link to their fragments. The first panel is default; older browsers display all content. For normal route URLs, run `bash scripts/native.sh build-soft /tmp/nui-soft examples/smooth-navigation/main.noqeri` with a compiler supporting build-soft. This emits pre-rendered HTML and a dependency-free browser JS router (not zero browser JS). Use `build` instead for the strict zero-JS path with browser-native cross-document transitions where supported. Both modes use CSS motion and honor reduced-motion settings. Deploy soft output at the origin root.
