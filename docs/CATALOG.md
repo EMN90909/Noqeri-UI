@@ -1,4 +1,4 @@
-# 0.4 component catalog
+# 0.5 component catalog
 
 All entries below are native web DSL components. Use `import "noqeri/ui" as ui` and the existing native loader. IDs must be unique in a document; caller-provided URLs must pass compiler validation. No client JS is included.
 

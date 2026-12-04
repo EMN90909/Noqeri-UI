@@ -1209,3 +1209,79 @@ component NativeCommandMenu(menuId: string, labelText: string, a: string, ah: st
         }
     }
 }
+
+// 0.5 accessible composition primitives. These stay server-rendered and use
+// native controls so keyboard and reduced-motion behavior remain predictable.
+component AnnouncementBar(labelText: string, message: string, href: string, actionText: string) {
+    aside class: "nui-announcement" role: "status" aria_label: labelText {
+        strong { labelText }
+        span { message }
+        a class: "nui-button nui-button-small" href: href { actionText }
+    }
+}
+component IconButton(labelText: string, iconText: string) {
+    button type: "button" class: "nui-button nui-icon-button" aria_label: labelText { span aria_hidden: "true" { iconText } }
+}
+component ButtonGroup(labelText: string, primary: string, secondary: string) {
+    div class: "nui-button-group" role: "group" aria_label: labelText {
+        button type: "button" class: "nui-button" { primary }
+        button type: "button" class: "nui-button nui-button-outline" { secondary }
+    }
+}
+component SegmentedControlTwo(groupName: string, first: string, second: string) {
+    fieldset class: "nui-segmented" aria_label: groupName {
+        p class: "nui-label" { groupName }
+        div class: "nui-segments" {
+            label { input type: "radio" name: groupName value: first checked: true {} span { first } }
+            label { input type: "radio" name: groupName value: second {} span { second } }
+        }
+    }
+}
+component ResponsiveTableThree(captionText: string, first: string, second: string, third: string) {
+    div class: "nui-table-scroll" tabindex: 0 role: "region" aria_label: captionText {
+        table class: "nui-table nui-table-v4" {
+            caption { captionText }
+            tbody {
+                tr { th { "1" } td { first } }
+                tr { th { "2" } td { second } }
+                tr { th { "3" } td { third } }
+            }
+        }
+    }
+}
+component MetricGridThree(firstLabel: string, firstValue: string, secondLabel: string, secondValue: string, thirdLabel: string, thirdValue: string) {
+    div class: "nui-metric-grid" {
+        article class: "nui-card nui-stat-card" { p class: "nui-muted" { firstLabel } strong class: "nui-stat-value" { firstValue } }
+        article class: "nui-card nui-stat-card" { p class: "nui-muted" { secondLabel } strong class: "nui-stat-value" { secondValue } }
+        article class: "nui-card nui-stat-card" { p class: "nui-muted" { thirdLabel } strong class: "nui-stat-value" { thirdValue } }
+    }
+}
+component ToastNotice(titleText: string, message: string) {
+    div class: "nui-toast" role: "status" aria_live: "polite" {
+        strong { titleText }
+        span { message }
+    }
+}
+component StepperThree(labelText: string, first: string, second: string, third: string) {
+    nav class: "nui-stepper" aria_label: labelText {
+        ol {
+            li class: "nui-step nui-step-current" aria_current: "step" { span class: "nui-step-index" { "1" } span { first } }
+            li class: "nui-step" { span class: "nui-step-index" { "2" } span { second } }
+            li class: "nui-step" { span class: "nui-step-index" { "3" } span { third } }
+        }
+    }
+}
+component SkeletonTableRows(rowCountText: string) {
+    div class: "nui-skeleton-table" role: "status" aria_label: "Loading table" aria_busy: "true" {
+        div class: "nui-skeleton-table-row" {}
+        div class: "nui-skeleton-table-row" {}
+        div class: "nui-skeleton-table-row" {}
+        small class: "nui-muted" { "Loading " + rowCountText + " rows" }
+    }
+}
+component DonutMetric(labelText: string, valueText: string, percentage: string) {
+    figure class: "nui-donut-card nui-card" aria_label: labelText {
+        div class: "nui-donut nui-donut-" + percentage role: "img" aria_label: valueText + " " + labelText {}
+        figcaption { strong { valueText } span class: "nui-muted" { labelText } }
+    }
+}

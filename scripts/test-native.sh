@@ -17,7 +17,7 @@ bash "$ROOT/scripts/native.sh" build "$TMP/coverage" "$ROOT/tests/component-cove
 test -s "$TMP/coverage/index.html"
 bash "$ROOT/scripts/native.sh" build "$TMP/catalog" "$ROOT/examples/catalog/main.noqeri"
 test -s "$TMP/catalog/index.html"
-grep -q 'Noqeri UI 0.4 component showcase' "$TMP/catalog/index.html"
+grep -q 'Noqeri UI 0.5 component showcase' "$TMP/catalog/index.html"
 grep -q 'type="range"' "$TMP/catalog/index.html"
 grep -q 'aria-invalid="true"' "$TMP/catalog/index.html"
 grep -q 'aria-current="page"' "$TMP/catalog/index.html"

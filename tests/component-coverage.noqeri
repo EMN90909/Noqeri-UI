@@ -118,6 +118,17 @@ route "/" {
             ui.SecurityAlert("Origin verified", "CSRF and same-origin headers enforced")
             ui.PolicyBanner("Zero-Node Native Runtime", "Served without JavaScript runtime dependencies")
             ui.AuditSummary("noqeri/components", "verified", "sha256:native")
+            ui.SkipLink("Skip to content", "#main-content")
+            ui.AnnouncementBar("Notice", "Native rendering is active", "/docs", "Read docs")
+            ui.IconButton("Open menu", "menu")
+            ui.ButtonGroup("Actions", "Save", "Cancel")
+            ui.SegmentedControlTwo("View", "Overview", "Details")
+            ui.ResponsiveTableThree("Recent items", "Alpha", "Beta", "Gamma")
+            ui.MetricGridThree("Users", "1,204", "Latency", "42ms", "Uptime", "99.9%")
+            ui.ToastNotice("Saved", "Your changes were saved.")
+            ui.StepperThree("Progress", "Details", "Confirm", "Complete")
+            ui.SkeletonTableRows("3")
+            ui.DonutMetric("Completion", "78%", "78")
         }
     }
 }

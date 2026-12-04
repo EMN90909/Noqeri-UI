@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT
-// Executable smoke showcase for every 0.4 export.
+// Executable smoke showcase for every 0.5 export.
 import "noqeri/ui" as ui
 route "/" {
     main class: "nui-root nui-theme-blue" {
         div class: "nui-container nui-stack" {
-            h1 { "Noqeri UI 0.4 component showcase" }
+            h1 { "Noqeri UI 0.5 component showcase" }
             ui.TimeField("Example TimeField", "v4_timefield")
             ui.MonthField("Example MonthField", "v4_monthfield")
             ui.WeekField("Example WeekField", "v4_weekfield")

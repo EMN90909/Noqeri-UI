@@ -2,7 +2,7 @@
 
 ## Native loader
 
-`scripts/native.sh` loads 176 `src/components.noqeri` components plus 20 prefixed `Core*` components from the Noqeri language repository's `Lib/web/ui.noqeri`. No JavaScript is bundled or required. The exposed namespace is `import "noqeri/ui" as ui`; the native compiler does not yet resolve `noqeri/components` from a registry package directly.
+`scripts/native.sh` loads 204 `src/components.noqeri` components plus 20 prefixed `Core*` components from the Noqeri language repository's `Lib/web/ui.noqeri`. No JavaScript is bundled or required. The exposed namespace is `import "noqeri/ui" as ui`; the native compiler does not yet resolve `noqeri/components` from a registry package directly.
 
 ## Core Noqeri UI exports
 
@@ -45,6 +45,11 @@ Semantic HTML input/label associations, default keyboard-native `details` toggle
 
 Native registry functions now also import `noqeri/router@0.1.1` and `noqeri/json@0.1.1` for route and JSON validation.
 
-## 0.4 expansion
+## 0.5 expansion
+
+The 0.5 primitives add announcement bars, icon and button groups, segmented
+controls, responsive tables, metric grids, toasts, steppers, skeleton tables
+and donut metrics. They are deliberately bounded APIs with semantic HTML,
+focus-visible styling, forced-colors support and reduced-motion fallbacks.
 
 See [catalog](CATALOG.md) and [composition](COMPOSITION.md).
