@@ -6,7 +6,7 @@ Noqeri-native UI library with **194 component declarations** and the SDK's core 
 
 ## Build
 
-The declarative controls require [Noqeri compiler PR #152](https://github.com/EMN90909/Noqeri/pull/152), commit `e36a03ce1422f0ea31af163abe7cefd942a6ed27`, or a compatible later compiler.
+The declarative controls require [Noqeri compiler PR #152](https://github.com/EMN90909/Noqeri/pull/152), commit `74559718d5e7bab7af986d225898b3daf480f0e3`, or a compatible later compiler.
 
 ```sh
 cmake -S ../Noqeri -B ../Noqeri/build -DCMAKE_BUILD_TYPE=Release -DNOQERI_GRAPHICS_PORTABLE_BUILD=ON
@@ -34,7 +34,7 @@ route "/" {
 ```
 
 ## Native functionality
-See [advanced controls](docs/ADVANCED.md), [component inventory](docs/COMPONENTS.md), [catalog](docs/CATALOG.md), and [composition](docs/COMPOSITION.md). Native dialogs and popovers, select and datalist, date fields, CSS carousel, meter charts, local editing and CSS animations work without a client runtime where supported by the browser. Native server actions manage sessions; pure Noqeri data helpers are available to server handlers. The library is not yet an exact feature-for-feature replacement for Mantine or shadcn/ui.
+See [advanced controls](docs/ADVANCED.md), [component inventory](docs/COMPONENTS.md), [catalog](docs/CATALOG.md), and [composition](docs/COMPOSITION.md). Native dialogs and popovers, select and datalist, date fields, CSS carousel, meter charts, local editing and CSS animations work without a client runtime where supported by the browser. Native server actions manage sessions; pure Noqeri data helpers are available to server handlers. The `examples/native-data/main.noqeri` example implements server-side table sorting, filtering, pagination and command search without a browser runtime. The library is not yet an exact feature-for-feature replacement for Mantine or shadcn/ui.
 
 ## Verification
 ```sh
